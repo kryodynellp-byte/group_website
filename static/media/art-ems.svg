@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="g" cx="62%" cy="45%" r="62%"><stop offset="0" stop-color="#1d4f7a"/><stop offset=".55" stop-color="#0e2238"/><stop offset="1" stop-color="#060e18"/></radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#7cc9f8" stroke-opacity=".07"/></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#g)"/><rect width="1600" height="900" fill="url(#grid)"/>
+  <!-- board -->
+  <g transform="rotate(-8 960 450)">
+    <rect x="560" y="200" width="800" height="500" rx="26" fill="#e6f3fd" fill-opacity=".05" stroke="#e6f3fd" stroke-width="3"/>
+    <g fill="none" stroke="#e6f3fd" stroke-width="3"><circle cx="600" cy="240" r="12"/><circle cx="1320" cy="240" r="12"/><circle cx="600" cy="660" r="12"/><circle cx="1320" cy="660" r="12"/></g>
+    <!-- traces -->
+    <g fill="none" stroke="#1ea7f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".85">
+      <path d="M980 380 H1120 L1160 340 H1280"/><path d="M980 410 H1140 L1180 450 H1280"/><path d="M980 440 H1100 L1140 520 H1240"/>
+      <path d="M860 380 H760 L720 330 H640"/><path d="M860 410 H700"/><path d="M860 440 H780 L740 520 H660"/>
+      <path d="M900 520 V600 L860 640"/><path d="M940 520 V620"/><path d="M900 320 V260 H820"/><path d="M940 320 V250 L990 230 H1060"/>
+    </g>
+    <g fill="#1ea7f5"><circle cx="1280" cy="340" r="7"/><circle cx="1280" cy="450" r="7"/><circle cx="1240" cy="520" r="7"/><circle cx="640" cy="330" r="7"/><circle cx="700" cy="410" r="7"/><circle cx="660" cy="520" r="7"/><circle cx="860" cy="640" r="7"/><circle cx="940" cy="620" r="7"/><circle cx="820" cy="260" r="7"/><circle cx="1060" cy="230" r="7"/></g>
+    <!-- main chip -->
+    <rect x="860" y="320" width="120" height="200" rx="10" fill="#e6f3fd" fill-opacity=".9"/>
+    <circle cx="880" cy="340" r="6" fill="#0b1624"/>
+    <g stroke="#e6f3fd" stroke-width="4"><path d="M846 340h14M846 365h14M846 390h14M846 415h14M846 440h14M846 465h14M846 490h14M980 340h14M980 365h14M980 390h14M980 415h14M980 440h14M980 465h14M980 490h14"/></g>
+    <!-- passives -->
+    <g fill="none" stroke="#e6f3fd" stroke-width="3">
+      <rect x="1080" y="560" width="150" height="90" rx="8"/><rect x="1100" y="580" width="40" height="50" rx="4"/><rect x="1160" y="580" width="50" height="50" rx="4"/>
+      <rect x="640" y="580" width="40" height="22" rx="3"/><rect x="700" y="580" width="40" height="22" rx="3"/><rect x="640" y="620" width="40" height="22" rx="3"/>
+      <rect x="1160" y="240" width="140" height="60" rx="6"/><path d="M1180 240v-14M1200 240v-14M1220 240v-14M1240 240v-14M1260 240v-14M1280 240v-14"/>
+      <circle cx="760" cy="250" r="26"/><circle cx="760" cy="250" r="12"/>
+    </g>
+  </g>
+  <g font-family="Montserrat,Arial,sans-serif" font-size="20" fill="#7cc9f8" font-weight="600" letter-spacing="3">
+    <text x="300" y="770">SMT · THT · BOX BUILD · TEST</text>
+  </g>
+  <circle cx="1440" cy="200" r="6" fill="none" stroke="#1ea7f5" stroke-width="2"/>
+</svg>

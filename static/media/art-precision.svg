@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="g" cx="68%" cy="48%" r="60%"><stop offset="0" stop-color="#1d4f7a"/><stop offset=".55" stop-color="#0e2238"/><stop offset="1" stop-color="#060e18"/></radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#7cc9f8" stroke-opacity=".07"/></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#g)"/><rect width="1600" height="900" fill="url(#grid)"/>
+  <g fill="none" stroke="#e6f3fd" stroke-width="3" stroke-linejoin="round">
+    <!-- turned shaft, side view -->
+    <path d="M760 330 h120 v-40 h220 v20 h90 v60 h40 v120 h-40 v60 h-90 v20 h-220 v-40 h-120 z" fill="#e6f3fd" fill-opacity=".05"/>
+    <path d="M880 290 v320 M1100 310 v280 M1190 370 v160" stroke-opacity=".6"/>
+    <path d="M790 330 v240 M820 330 v240" stroke-opacity=".35" stroke-dasharray="2 10"/>
+    <!-- gear face -->
+    <g transform="translate(560 450)">
+      <circle r="150" stroke-opacity=".9"/><circle r="60"/><circle r="22" fill="#1ea7f5" fill-opacity=".25" stroke="#1ea7f5"/>
+      <g stroke-opacity=".9">
+        <path id="t" d="M-14 -150 L-10 -178 H10 L14 -150"/>
+        <use href="#t" transform="rotate(30)"/><use href="#t" transform="rotate(60)"/><use href="#t" transform="rotate(90)"/><use href="#t" transform="rotate(120)"/><use href="#t" transform="rotate(150)"/><use href="#t" transform="rotate(180)"/><use href="#t" transform="rotate(210)"/><use href="#t" transform="rotate(240)"/><use href="#t" transform="rotate(270)"/><use href="#t" transform="rotate(300)"/><use href="#t" transform="rotate(330)"/>
+      </g>
+      <g stroke-opacity=".5"><circle cx="0" cy="-105" r="14"/><circle cx="91" cy="52" r="14"/><circle cx="-91" cy="52" r="14"/></g>
+    </g>
+  </g>
+  <!-- centre lines and dimensions -->
+  <g stroke="#1ea7f5" stroke-width="2" fill="none">
+    <path d="M360 450 H1340" stroke-dasharray="26 8 4 8" stroke-opacity=".8"/>
+    <path d="M560 250 V650" stroke-dasharray="26 8 4 8" stroke-opacity=".8"/>
+    <path d="M760 690 H1230 M760 676 v28 M1230 676 v28"/>
+    <path d="M760 690 l16 -6 v12 z M1230 690 l-16 -6 v12 z" fill="#1ea7f5"/>
+    <path d="M1290 390 V510 M1276 390 h28 M1276 510 h28"/>
+    <path d="M410 300 L470 360" stroke-opacity=".7"/>
+  </g>
+  <g font-family="Montserrat,Arial,sans-serif" font-size="22" fill="#7cc9f8" font-weight="600" letter-spacing="2">
+    <text x="940" y="728">470.00 ±0.01</text>
+    <text x="1310" y="456">Ø120 h6</text>
+    <text x="300" y="290">Ra 0.8</text>
+  </g>
+  <circle cx="1400" cy="230" r="6" fill="none" stroke="#1ea7f5" stroke-width="2"/>
+  <circle cx="300" cy="720" r="6" fill="none" stroke="#1ea7f5" stroke-width="2"/>
+</svg>

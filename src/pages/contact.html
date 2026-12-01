@@ -1,0 +1,51 @@
+<!--meta {"title": "Contact — Kryodyne Group", "description": "Contact Kryodyne Group about precision engineering, drone systems or electronics manufacturing. Hyderabad, India.", "path": "/contact/", "nav": "contact"} -->
+<section class="hero hero-grid">
+  <div class="hero-bg"><img src="/media/hero-group.svg" alt="" width="1920" height="1080"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <p class="eyebrow">Contact</p>
+      <h1>Let’s talk about your project.</h1>
+      <p>Tell us about the part, the product or the mission, and we’ll get back to you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <div>
+      <h2>Send us a message</h2>
+      <p class="muted">Fields marked * are required. For a quote, include quantities and dates. You can send drawings or files once we reply.</p>
+      <form class="form-card" method="post" action="/api/contact">
+        <input type="hidden" name="page" value="/contact/">
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="field-row">
+          <div class="field"><label for="cf-name">Full name*</label><input id="cf-name" name="name" required maxlength="100" autocomplete="name"></div>
+          <div class="field"><label for="cf-email">Email*</label><input id="cf-email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="cf-phone">Phone</label><input id="cf-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel"></div>
+          <div class="field"><label for="cf-interest">Area of interest</label>
+            <select id="cf-interest" name="interest">
+              <option value="General enquiry">General enquiry</option>
+              <option value="Precision engineering">Precision engineering</option>
+              <option value="Drone systems">Drone systems</option>
+              <option value="Electronics manufacturing (EMS)">Electronics manufacturing (EMS)</option>
+              <option value="Combined project">Combined project</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="cf-message">Message*</label><textarea id="cf-message" name="message" required maxlength="5000" rows="6"></textarea></div>
+        <button class="btn btn-accent" type="submit">Send message <span class="arrow" aria-hidden="true">→</span></button>
+      </form>
+    </div>
+    <aside>
+      <h2>Reach us directly</h2>
+      <ul class="contact-list" style="margin-top:24px">
+        <li><span>Email</span><a href="mailto:hello@kryodyne.com">hello@kryodyne.com</a></li>
+        <li><span>Phone</span><a href="tel:+919257368456">+91 92573 68456</a></li>
+        <li><span>Address</span>D.No. 2-55/22 &amp; 23, Laxmi Nilayam<br>Srirama Colony, Madhapur<br>Hitech City, Hyderabad 500081<br>Telangana, India</li>
+      </ul>
+      <div class="callout"><p><strong>One contact for the whole group.</strong> Whichever company or capability your project needs, we’ll route it to the right team.</p></div>
+    </aside>
+  </div>
+</section>

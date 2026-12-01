@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="g" cx="72%" cy="45%" r="58%"><stop offset="0" stop-color="#1e5683"/><stop offset=".5" stop-color="#0e2238"/><stop offset="1" stop-color="#060e18"/></radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#g)"/>
+  <g fill="none" stroke="#7cc9f8" stroke-opacity=".14" stroke-width="2">
+    <circle cx="1380" cy="480" r="160"/><circle cx="1380" cy="480" r="300" stroke-dasharray="4 12"/><circle cx="1380" cy="480" r="440"/>
+  </g>
+  <!-- flight path -->
+  <path d="M120 940 C 520 820, 820 900, 1080 760 S 1560 420, 1860 220" fill="none" stroke="#1ea7f5" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round" stroke-opacity=".8"/>
+  <!-- paper plane mark -->
+  <g transform="translate(1240 360) scale(1.7)" fill="none" stroke="#e6f3fd" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M3 3 L169 3 L77 143 Z" fill="#e6f3fd" fill-opacity=".05"/><path d="M3 3 L77 50 L169 3 M77 50 L77 143"/>
+  </g>
+  <!-- orbiting motifs: gear, rotor, chip -->
+  <g transform="translate(1720 760)" fill="none" stroke="#1ea7f5" stroke-width="3" stroke-opacity=".9"><circle r="44"/><circle r="14"/><path d="M-6 -44 V-58 H6 V-44 M44 -6 H58 V6 H44 M6 44 V58 H-6 V44 M-44 6 H-58 V-6 H-44"/></g>
+  <g transform="translate(1030 250)" fill="none" stroke="#1ea7f5" stroke-width="3" stroke-opacity=".9"><circle r="12"/><path d="M0 -12 V-46 M10 6 L40 24 M-10 6 L-40 24"/><circle cx="0" cy="-54" r="10"/><circle cx="47" cy="28" r="10"/><circle cx="-47" cy="28" r="10"/></g>
+  <g transform="translate(1660 300)" fill="none" stroke="#1ea7f5" stroke-width="3" stroke-opacity=".9"><rect x="-30" y="-30" width="60" height="60" rx="6"/><path d="M-18 -30v-12M0 -30v-12M18 -30v-12M-18 30v12M0 30v12M18 30v12M-30 -18h-12M-30 0h-12M-30 18h-12M30 -18h12M30 0h12M30 18h12"/></g>
+  <g fill="none" stroke="#1ea7f5" stroke-width="2"><circle cx="700" cy="880" r="6"/><circle cx="1500" cy="560" r="6"/></g>
+</svg>
