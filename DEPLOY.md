@@ -1,110 +1,56 @@
-# Deploying the Kryodyne Group site to the existing Hostinger VPS
+# Deploying the Kryodyne Group site
 
-## What we already know about the live server
+## How kryodyne.com is hosted (checked on the server, 1 Dec 2026)
 
-Checked from the outside on 1 Dec 2026:
+- **Server:** Hostinger VPS `srv1967137` (187.127.131.191), Ubuntu 24.04 with Docker. Other sites run on it too (Projekt Agros, Taskhub, Appzolute, Dwar, Paikabot), so change only Kryodyne files.
+- **Web server:** one Caddy container, `paikabot-caddy-1`, serves every site. Its main config `/opt/paikabot/Caddyfile` imports one file per site from `/opt/sites/*.caddy`.
+- **Kryodyne config:** `/opt/sites/kryodyne.caddy`. It serves files from `/opt/sites/www/kryodyne.com` (`/srv/sites/www/kryodyne.com` inside the container), redirects `www` to the apex domain, and sends `/api/contact` to the `sites-cms` container.
+- **Releases:** `/opt/sites/www/kryodyne.com` is a **symlink** to a release folder in `/opt/sites/www/.releases/kryodyne.com/`. Going live means adding a new release folder and moving the symlink. **No Caddy change or reload is needed.**
+- **Old site:** published by the Sites CMS (`/opt/cms`, container `sites-cms`), which also handles the contact form.
 
-| Finding | Evidence | What it means |
-|---|---|---|
-| Web server is **Caddy** | `server: Caddy` response header | This is a VPS you control, not Hostinger shared hosting (that would show LiteSpeed/hPanel). Caddy also renews HTTPS certificates automatically. |
-| `www.kryodyne.com` → `kryodyne.com` (301) | `location: https://kryodyne.com/` | The new site uses `https://kryodyne.com` as its canonical address too, so search rankings carry over. |
-| Static HTML site | plain `.html`, `/assets/site.css`, `/media/*` | The new site is also plain static files, so it drops into the same place. |
-| Contact form posts to **`/api/contact`** | `<form action="/api/contact">` | A small backend runs behind Caddy. **Keep it running.** The new form sends the same fields (`name`, `email`, `phone`, `message`, `page`, honeypot `company_website`) plus a new `interest` field. |
-| Strict security headers, `script-src 'none'` | CSP header | The new site has no JavaScript, so the same policy keeps working. |
+The new site is built to fit this config as it stands:
+- no JavaScript, to match the same security policy;
+- only jpg, png and webp images under `/media/`, because the server blocks anything else there; SVGs live in `/assets/img/`;
+- a `404.html` page;
+- `/services/` forwards to the new Drone systems page.
 
-## Step 1 — Find the VPS in Hostinger
+## Go live
 
-1. Log in at hpanel.hostinger.com, then go to **VPS** in the left menu. Open the server and note its **IP address** and **SSH details** (root user or the user you created).
-2. Confirm the domain points at that VPS: **Domains → kryodyne.com → DNS / Nameservers**. The `A` records for `@` and `www` should show the VPS IP. You can also check from any computer:
-
-```bash
-dig +short kryodyne.com
-```
+Run in the Hostinger web terminal as root:
 
 ```bash
-dig +short www.kryodyne.com
+REL=/opt/sites/www/.releases/kryodyne.com/group-$(date -u +%Y-%m-%dT%H-%M-%SZ) && mkdir -p "$REL" && curl -fsSL https://codeload.github.com/kryodynellp-byte/group_website/tar.gz/refs/heads/claude/zealous-sagan-yctxrl | tar xz -C "$REL" --strip-components=2 --wildcards '*/public/*' && chown -R 1001:65533 "$REL" && ls "$REL"
 ```
 
-If the IP shown is the VPS IP from step 1, this is the server to deploy to. If the domain is managed somewhere other than Hostinger (for example Cloudflare), the A records are there instead.
-
-## Step 2 — Look at the current setup (read-only)
+The listing should show `index.html`, `about`, `capabilities`, `contact`, `assets` and `media`. Then switch over:
 
 ```bash
-ssh root@VPS_IP
+ln -sfn ".releases/kryodyne.com/$(basename "$REL")" /opt/sites/www/kryodyne.com && ls -la /opt/sites/www/
 ```
 
-Then, on the server:
+Open https://kryodyne.com and refresh the page, holding Ctrl while you click refresh.
+
+## Check
+
+1. Click through every page, and check that https://www.kryodyne.com redirects.
+2. **Send a test message from the contact form.** The new form adds an "Area of interest" field. If the message fails, or arrives without that field, check what the CMS accepts:
 
 ```bash
-systemctl status caddy --no-pager
+grep -rn "company_website" /opt/cms/src | head
 ```
+
+## Roll back (instant)
 
 ```bash
-cat /etc/caddy/Caddyfile
+ln -sfn .releases/kryodyne.com/2026-09-11T13-11-26-858Z /opt/sites/www/kryodyne.com
 ```
 
-```bash
-ss -ltnp
-```
+## Important: don't publish Kryodyne from the Sites CMS
 
-Write down:
-- the `root *` folder the current site is served from (the **old site**),
-- the `reverse_proxy` address used for `/api/*` or `/api/contact` (the **form backend**), and the service running it (`ss -ltnp` shows the process on that port),
-- any other domains or blocks in the Caddyfile. Leave those untouched.
+The CMS publishes by creating a new release and moving the same symlink. If anyone presses publish for kryodyne.com in the CMS, it will replace this site with the old content. Until the CMS is retired or updated for Kryodyne, deploy updates to this site with the two "Go live" commands above.
 
-## Step 3 — Back up
+## Updating the site later
 
-```bash
-cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.bak-$(date +%F)
-```
-
-```bash
-tar czf /root/kryodyne-old-site-$(date +%F).tgz -C OLD_SITE_ROOT .
-```
-
-Replace `OLD_SITE_ROOT` with the folder from step 2.
-
-## Step 4 — Upload the new site
-
-From a computer that has this repository and SSH access to the VPS:
-
-```bash
-deploy/deploy.sh root@VPS_IP
-```
-
-This builds the site, uploads it to `/var/www/kryodyne-group/releases/<timestamp>/` and points `/var/www/kryodyne-group/current` at it. The old site's folder is not touched.
-
-No local Python? The ready-built site is already in `public/`. Upload that folder's contents with any SFTP client (FileZilla, WinSCP) to `/var/www/kryodyne-group/current/`.
-
-## Step 5 — Point Caddy at the new site
-
-Edit `/etc/caddy/Caddyfile`, using `deploy/Caddyfile.example` as the guide:
-
-- change the site's `root` to `/var/www/kryodyne-group/current`,
-- **keep** the existing `/api/...` `reverse_proxy` line exactly as it was,
-- add the `redir /services/ ...` lines so old links go to the new Drone systems page,
-- add the `handle_errors` block for the new 404 page.
-
-Then validate and reload. A reload has no downtime, and Caddy refuses a broken config:
-
-```bash
-caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy
-```
-
-## Step 6 — Check
-
-- Open https://kryodyne.com and https://www.kryodyne.com (it should redirect), and click through every page.
-- Open https://kryodyne.com/services/. It should land on Drone systems.
-- **Send a test message from the contact form** and confirm it arrives. If the backend rejects unknown fields, either remove the "Area of interest" `<select>` from `src/pages/contact.html` or update the backend to accept or forward `interest`.
-
-## Rollback
-
-```bash
-cp /etc/caddy/Caddyfile.bak-YYYY-MM-DD /etc/caddy/Caddyfile && systemctl reload caddy
-```
-
-This serves the old site again immediately, because its folder was never changed.
-
-## Hosting both companies on one domain
-
-Both companies share one site at kryodyne.com. They appear together under **About** (`/about/#kryodyne-aerospace` and `/about/#kryodyne-llp`), and the capabilities are presented as one group offering. Nothing extra is needed on the server. If a company later needs its own address, for example `aerospace.kryodyne.com`, add a DNS `A` record for it and a matching block in the Caddyfile.
+1. Edit the files in `src/` and run `python3 build.py`.
+2. Commit and push to GitHub.
+3. Run the two "Go live" commands again. The old releases stay on the server for rollback.

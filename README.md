@@ -44,7 +44,7 @@ The site uses no JavaScript, so it works under the server's strict security poli
 
 ## Deploying
 
-See [DEPLOY.md](DEPLOY.md).
+See [DEPLOY.md](DEPLOY.md): two commands on the server, with instant rollback.
 
 ## Content still to confirm
 
