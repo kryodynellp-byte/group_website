@@ -3,7 +3,9 @@
 
 Usage:  python3 build.py            -> writes the finished site to ./public
 
-Each file in src/pages/ is one page. It starts with a JSON metadata comment:
+The main group site lives in src/ (layout.html + pages/). Each microsite
+(/unmanned, /ems, /peng) lives in src/sites/<name>/ with its own layout.html,
+site.json (menu) and pages/. Each file in a pages/ folder is one page. It starts with a JSON metadata comment:
 
     <!--meta {"title": "...", "description": "...", "path": "/about/", "nav": "about"} -->
 
@@ -29,12 +31,20 @@ NAV = [
     ("about", "/about/", "About"),
 ]
 
+
+def sites():
+    """The main site first, then every microsite in src/sites/."""
+    yield SRC / "layout.html", SRC / "pages", NAV
+    for d in sorted((SRC / "sites").glob("*/")):
+        cfg = json.loads((d / "site.json").read_text(encoding="utf-8"))
+        yield d / "layout.html", d / "pages", [tuple(n) for n in cfg["nav"]]
+
 META_RE = re.compile(r"\A\s*<!--meta\s+(\{.*?\})\s*-->\s*", re.S)
 
 
-def nav_html(active):
+def nav_html(active, nav):
     links = []
-    for key, href, label in NAV:
+    for key, href, label in nav:
         cur = ' aria-current="page"' if key == active else ""
         links.append(f'<a href="{href}"{cur}>{label}</a>')
     return "".join(links)
@@ -44,9 +54,12 @@ def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "static", OUT)
-    layout = (SRC / "layout.html").read_text(encoding="utf-8")
     urls = []
-    for page in sorted((SRC / "pages").glob("*.html")):
+    pages = []
+    for layout_file, pages_dir, nav in sites():
+        layout = layout_file.read_text(encoding="utf-8")
+        pages += [(p, layout, nav) for p in sorted(pages_dir.glob("*.html"))]
+    for page, layout, nav in pages:
         text = page.read_text(encoding="utf-8")
         m = META_RE.match(text)
         if not m:
@@ -59,7 +72,7 @@ def build():
             "{{title}}": meta["title"],
             "{{description}}": meta["description"],
             "{{canonical}}": SITE_URL + path,
-            "{{nav}}": nav_html(meta.get("nav", "")),
+            "{{nav}}": nav_html(meta.get("nav", ""), nav),
             "{{header_class}}": meta.get("header", ""),
             "{{head_extra}}": meta.get("head_extra", ""),
             "{{content}}": body,

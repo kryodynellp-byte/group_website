@@ -307,3 +307,23 @@ ul,ol{margin:0;padding:0}
   .hero-bg img{opacity:.55}
   .hero-inner,.hero-inner.tall{padding:64px 0 72px}
 }
+
+/* ---------- Microsites (/unmanned, /ems, /peng) ---------- */
+.brand-logo{height:19px;width:auto}
+.brand-tag{font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.2em;color:var(--sky-300);padding-left:12px;margin-left:2px;border-left:1px solid var(--line-dark);white-space:nowrap}
+.group-link{font-size:.84rem;color:var(--on-dark-2);text-decoration:none}
+.group-link:hover{color:#fff}
+@media (max-width:380px){.brand-logo{height:15px}.brand-tag{font-size:.64rem;letter-spacing:.14em;padding-left:9px}}
+.svc-grid{display:grid;gap:18px}
+@media (min-width:700px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1050px){.svc-grid{grid-template-columns:repeat(3,1fr)}}
+.svc{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;text-decoration:none;color:inherit;transition:border-color .25s var(--ease),box-shadow .25s var(--ease),transform .25s var(--ease)}
+.svc:hover{border-color:var(--sky);box-shadow:var(--shadow);transform:translateY(-3px)}
+.svc img{aspect-ratio:1600/760;object-fit:cover;width:100%;background:var(--navy-900)}
+.svc div{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.svc p{color:var(--ink-2);font-size:.96rem}
+.svc .link-arrow{margin-top:auto}
+.svc-cta{display:flex;flex-direction:column;justify-content:center;padding:30px;border-radius:var(--radius);background:var(--navy-900);color:var(--on-dark)}
+.svc-cta h3{color:#fff}
+.svc-cta p{color:var(--on-dark-2)}
+.cap-block,[id]{scroll-margin-top:84px}

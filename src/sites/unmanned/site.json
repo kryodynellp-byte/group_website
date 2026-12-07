@@ -1,0 +1,8 @@
+{
+  "name": "Kryodyne Unmanned",
+  "nav": [
+    ["services", "/unmanned/services/", "Services"],
+    ["missions", "/unmanned/missions/", "Missions"],
+    ["about", "/unmanned/about/", "About"]
+  ]
+}
