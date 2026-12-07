@@ -330,3 +330,10 @@ ul,ol{margin:0;padding:0}
 /* Stronger left-side shade for heroes whose artwork sits behind the headline */
 .hero.hero-dim::before{background:linear-gradient(90deg,rgba(6,14,24,.96) 0%,rgba(6,14,24,.88) 50%,rgba(6,14,24,.35) 100%)}
 @media (min-width:721px){.hero.hero-dim .hero-bg img{transform:translateX(18%)}}
+/* KryoDyne Aero Space & Engineering header lockup (/peng) */
+.aero-head{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#fff}
+.aero-head .word{display:flex;flex-direction:column;line-height:1}
+.aero-head b{font-family:var(--display);font-weight:700;font-size:1.32rem;letter-spacing:-.02em}
+.aero-head small{font-family:var(--display);font-weight:600;font-size:.6rem;letter-spacing:.02em;color:var(--on-dark-2);margin-top:3px}
+.aero-head svg{width:34px;color:var(--sky);margin-top:-8px}
+@media (max-width:380px){.aero-head b{font-size:1.15rem}.aero-head svg{width:28px}}

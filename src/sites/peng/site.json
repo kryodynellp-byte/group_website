@@ -1,0 +1,9 @@
+{
+  "name": "KryoDyne Aero Space & Engineering",
+  "nav": [
+    ["capabilities", "/peng/capabilities/", "Capabilities"],
+    ["industries", "/peng/industries/", "Industries"],
+    ["quality", "/peng/quality/", "Quality"],
+    ["about", "/peng/about/", "About"]
+  ]
+}

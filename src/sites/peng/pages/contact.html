@@ -1,0 +1,52 @@
+<!--meta {"title": "Contact — KryoDyne Aero Space & Engineering", "description": "Request a quote from KryoDyne Aero Space & Engineering for CNC machining, fabrication, tooling or assembly. Hyderabad, India.", "path": "/peng/contact/", "nav": "contact"} -->
+<section class="hero hero-grid hero-dim">
+  <div class="hero-bg"><img src="/assets/img/art-precision.svg" alt="" width="1600" height="900"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <p class="eyebrow">Contact</p>
+      <h1>Request a quote.</h1>
+      <p>Tell us about the part or assembly, and we’ll come back with a quote and any manufacturability notes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <div>
+      <h2>Send us a message</h2>
+      <p class="muted">Fields marked * are required. Include the material, quantity and the date you need it. We’ll ask for drawings (PDF) and 3D models (STEP) when we reply.</p>
+      <form class="form-card" method="post" action="/api/contact">
+        <input type="hidden" name="page" value="/peng/contact/">
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="field-row">
+          <div class="field"><label for="cf-name">Full name*</label><input id="cf-name" name="name" required maxlength="100" autocomplete="name"></div>
+          <div class="field"><label for="cf-email">Email*</label><input id="cf-email" name="email" type="email" required maxlength="200" autocomplete="email" inputmode="email"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="cf-phone">Phone</label><input id="cf-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" inputmode="tel"></div>
+          <div class="field"><label for="cf-interest">Area of interest</label>
+            <select id="cf-interest" name="interest">
+              <option value="PEng: general enquiry">General enquiry</option>
+              <option value="PEng: CNC machining">CNC machining</option>
+              <option value="PEng: sheet metal &amp; fabrication">Sheet metal &amp; fabrication</option>
+              <option value="PEng: tooling, jigs &amp; fixtures">Tooling, jigs &amp; fixtures</option>
+              <option value="PEng: assembly &amp; installation">Assembly &amp; installation</option>
+              <option value="PEng: repeat supply">Repeat / scheduled supply</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="cf-message">Message*</label><textarea id="cf-message" name="message" required maxlength="5000" rows="6"></textarea></div>
+        <button class="btn btn-accent" type="submit">Send message <span class="arrow" aria-hidden="true">→</span></button>
+      </form>
+    </div>
+    <aside>
+      <h2>Reach us directly</h2>
+      <ul class="contact-list" style="margin-top:24px">
+        <li><span>Email</span><a href="mailto:hello@kryodyne.com">hello@kryodyne.com</a></li>
+        <li><span>Phone</span><a href="tel:+919257368456">+91 92573 68456</a></li>
+        <li><span>Address</span>D.No. 2-55/22 &amp; 23, Laxmi Nilayam<br>Srirama Colony, Madhapur<br>Hitech City, Hyderabad 500081<br>Telangana, India</li>
+      </ul>
+      <div class="callout"><p><strong>Need electronics or a complete system?</strong> Kryodyne Group also offers <a href="/ems/">electronics manufacturing</a> and <a href="/unmanned/">drone systems</a>.</p></div>
+    </aside>
+  </div>
+</section>
