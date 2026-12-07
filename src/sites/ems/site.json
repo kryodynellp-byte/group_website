@@ -1,0 +1,9 @@
+{
+  "name": "Kryodyne EMS",
+  "nav": [
+    ["services", "/ems/services/", "Services"],
+    ["industries", "/ems/industries/", "Industries"],
+    ["quality", "/ems/quality/", "Quality"],
+    ["about", "/ems/about/", "About"]
+  ]
+}

@@ -327,3 +327,6 @@ ul,ol{margin:0;padding:0}
 .svc-cta h3{color:#fff}
 .svc-cta p{color:var(--on-dark-2)}
 .cap-block,[id]{scroll-margin-top:84px}
+/* Stronger left-side shade for heroes whose artwork sits behind the headline */
+.hero.hero-dim::before{background:linear-gradient(90deg,rgba(6,14,24,.96) 0%,rgba(6,14,24,.88) 50%,rgba(6,14,24,.35) 100%)}
+@media (min-width:721px){.hero.hero-dim .hero-bg img{transform:translateX(18%)}}

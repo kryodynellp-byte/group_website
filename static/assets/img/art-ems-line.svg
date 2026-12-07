@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#1d4f7a"/><stop offset=".55" stop-color="#0e2238"/><stop offset="1" stop-color="#060e18"/></radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#7cc9f8" stroke-opacity=".07"/></pattern>
+    <g id="pcb"><rect x="-46" y="-22" width="92" height="44" rx="5" fill="#e6f3fd" fill-opacity=".08" stroke="#e6f3fd" stroke-width="2.5"/></g>
+  </defs>
+  <rect width="1600" height="900" fill="url(#g)"/><rect width="1600" height="900" fill="url(#grid)"/>
+  <!-- conveyor -->
+  <g stroke="#e6f3fd" stroke-width="3" fill="none" stroke-opacity=".8">
+    <path d="M120 560 H1480"/><path d="M120 600 H1480"/>
+    <g stroke-opacity=".35"><path d="M160 600v40M320 600v40M480 600v40M640 600v40M800 600v40M960 600v40M1120 600v40M1280 600v40M1440 600v40"/></g>
+  </g>
+  <!-- stations -->
+  <g fill="none" stroke="#e6f3fd" stroke-width="3" stroke-linejoin="round">
+    <path d="M220 560 V380 H400 V560" fill="#e6f3fd" fill-opacity=".04"/>
+    <path d="M500 560 V340 H700 V560" fill="#e6f3fd" fill-opacity=".04"/>
+    <path d="M800 560 V400 H1060 V560" fill="#e6f3fd" fill-opacity=".04"/>
+    <path d="M1160 560 V360 H1360 V560" fill="#e6f3fd" fill-opacity=".04"/>
+  </g>
+  <g stroke="#1ea7f5" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M310 380 V450 M290 450 h40"/>
+    <path d="M600 340 V420 M600 420 l-14 22 M600 420 l14 22"/><path d="M560 470 h80" stroke-dasharray="6 8"/>
+    <path d="M830 450 h200 M830 480 h200 M830 510 h200" stroke-opacity=".7"/>
+    <circle cx="1260" cy="450" r="34"/><circle cx="1260" cy="450" r="14"/><path d="M1260 400 v-14 M1260 500 v14"/>
+  </g>
+  <!-- boards on the line -->
+  <g transform="translate(160 538)"><use href="#pcb"/></g>
+  <g transform="translate(450 538)"><use href="#pcb"/><g fill="#1ea7f5"><rect x="-30" y="-10" width="16" height="10"/><rect x="0" y="-10" width="22" height="16"/></g></g>
+  <g transform="translate(750 538)"><use href="#pcb"/><g fill="#e6f3fd"><rect x="-30" y="-10" width="16" height="10"/><rect x="0" y="-12" width="24" height="18"/><rect x="28" y="-8" width="10" height="10"/></g></g>
+  <g transform="translate(1110 538)"><use href="#pcb"/><g fill="#e6f3fd"><rect x="-30" y="-10" width="16" height="10"/><rect x="0" y="-12" width="24" height="18"/><rect x="28" y="-8" width="10" height="10"/></g></g>
+  <g transform="translate(1430 538)"><use href="#pcb"/><g fill="#e6f3fd"><rect x="-30" y="-10" width="16" height="10"/><rect x="0" y="-12" width="24" height="18"/><rect x="28" y="-8" width="10" height="10"/></g><path d="M-14 -36 l10 10 l22 -22" fill="none" stroke="#1ea7f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g font-family="Montserrat,Arial,sans-serif" font-size="20" fill="#7cc9f8" font-weight="600" letter-spacing="3" text-anchor="middle">
+    <text x="310" y="350">PASTE</text><text x="600" y="310">PLACE</text><text x="930" y="370">REFLOW</text><text x="1260" y="330">INSPECT · TEST</text>
+  </g>
+</svg>
